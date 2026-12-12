@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MouldLab - solver demo</title>
+<meta name="claude:search" content="Injection moulding solver page. Choose the machine, screw and nozzle dimensions, part geometry with live dimensioned drawings, a polymer blend or composite, then run a mid-plane flow solver and read maps, profiles across the thickness, cooling histories, a flow-path pressure breakdown and suggestions. Plain crimson and white scientific style.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body{margin:0;font-family:'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+header.d{border-top:4px solid var(--accent);padding:14px 22px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header.d h1{margin:0;font-size:1.5rem}header.d a{margin-left:auto}
+.wrap{display:grid;grid-template-columns:minmax(330px,420px) 1fr;gap:18px;padding:16px 22px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);background:#fff;padding:10px 12px;margin-bottom:14px}
+.banner{padding:8px 12px;border:1px solid var(--line);background:var(--soft);font-size:.95rem;margin:10px 22px 0}
+.banner.fail{background:#fbeaea;border-color:#d99}.banner.wide,.note.wide{grid-column:1/-1}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:bold;padding:7px 2px}summary .cnt{font-weight:normal;color:var(--accent);margin-left:6px}
+.irow{display:flex;gap:8px;padding:6px 2px;border-top:1px dotted var(--line)}.irow.dim .il>label,.irow.dim .ic{opacity:.45}
+.irow>input[type=checkbox],.nosw{flex:0 0 18px;width:18px;margin-top:3px}.il{flex:1;min-width:0}.il label{font-size:.95rem}
+.ic{display:flex;gap:6px;align-items:center}.ic input[type=number]{width:90px}.ic select{max-width:100%;font-family:inherit}.u{font-size:.85rem;color:#666}
+.note{font-size:.82rem;color:#666;margin-top:2px}.off.note{color:var(--accent)}
+.tag{font-style:normal;font-size:.8rem;color:#999}.tag.on{color:#2a7a3a}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-left:5px solid #2a7a3a;padding:6px 10px;background:#fff}.kpi.warn{border-left-color:#d49a00}.kpi.fail{border-left-color:#b3261e}
+.kpi small{display:block;color:#666;font-size:.78rem}.kpi b{font-size:1.25rem}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+button{font-family:inherit;font-size:.95rem;padding:5px 12px;border:1px solid #888;background:#fff;cursor:pointer}button:hover{background:var(--soft)}button.pri{background:var(--accent);color:#fff;border-color:var(--accent)}button[aria-pressed=true]{background:var(--ink);color:#fff}button.small{padding:2px 8px}
+canvas#map{width:100%;display:block;cursor:crosshair;border:1px solid var(--line)}
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:700px){.pg{grid-template-columns:1fr}}
+.blg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:8px 0}.blg div{background:var(--soft);padding:6px 8px}.blg small{display:block;color:#666;font-size:.78rem}.blg b{font-size:1.05rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}.mono{font-variant-numeric:tabular-nums}
+tr.excluded td,tr.not-on-machine td{color:#999}tr.excluded td:nth-child(4){color:var(--accent)}tr.recorded td:nth-child(4){color:#777}tr.used td:nth-child(4){color:#2a7a3a}
+.scroll{overflow:auto;max-height:420px}#busy{position:fixed;right:20px;top:12px;background:var(--ink);color:#fff;padding:6px 12px;z-index:9}.hide{display:none}
+h2{font-size:1.15rem;margin:0 0 6px}
+.crow{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}.crow select{flex:1;min-width:160px;font-family:inherit}.crow input{width:80px}
+.bar2{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}table.mini{width:auto;margin:6px 0}table.mini td{border:0;border-bottom:1px dotted var(--line)}
+.cf{display:flex;flex-direction:column;font-size:.8rem;color:#555}.cf input{font-family:inherit;padding:2px 4px}#custForm{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}
+.irow.calc .cv{color:var(--accent)}textarea{width:100%;font-family:monospace;font-size:.8rem}header.d nav{margin-left:auto;display:flex;gap:14px}header.d nav a{margin:0}
+.drawing{border:1px solid var(--line);background:#fff;margin-bottom:6px}
+</style></head><body>
+<header class="d"><h1>MouldLab advanced solver</h1><span>Machine, geometry, composition, mesh solver and profiles</span><nav><a href="index.html">Home</a><a href="index.html#simulator">Simulator</a><a href="index.html#materials">Materials</a></nav></header>
+<div class="banner"><b>What this is.</b> A prototype of a 2.5D mid-plane (Hele-Shaw) finite-volume solver, the same family of method as commercial mid-plane flow solvers. It is not a full 3D finite-element solver. Shrinkage is an indicator, not a PVT calculation, and results depend on mesh size. Material data are family-typical, not supplier data.</div>
+<div id="busy" class="hide">Solving…</div>
+<div class="banner"><b>What this is.</b> A 2.5D mid-plane (Hele-Shaw) finite-volume flow solver for injection moulding, the same family of method as commercial mid-plane solvers. It is not a full 3D finite-element solver. Shrinkage is an indicator, not a PVT calculation; results depend on mesh size; material data are family-typical unless you supply your own. Velocity and shear-rate curves show shape only.</div>
+<div class="wrap">
+<div>
+ <div class="panel"><div class="tbar"><button class="pri" id="runBtn">Run</button><label><input type="checkbox" id="auto" checked> run after each change</label><button id="resetBtn">Reset all</button></div>
+ <div class="note">Tick box = input is included. Unticked: no effect (no worst-case assumption). ● used by the solver; ○ recorded and drawn only.</div></div>
+ <div class="panel"><h2>Material and composition</h2><div id="comp"></div></div>
+ <details class="panel"><summary><b>Add your own material</b> (form, file, or viscosity data)</summary>
+  <div id="custList"></div>
+  <p class="note">Fill the form, or upload a JSON or CSV file (download the template, fill it, upload it). Materials are stored in this browser and appear in every material list.</p>
+  <div class="tbar"><button id="tplJson" class="small">Download template (JSON)</button><button id="tplCsv" class="small">Download template (CSV)</button><label class="small">Upload file <input type="file" id="custFile" accept=".json,.csv,.txt"></label></div>
+  <div id="custForm"></div><div class="tbar"><button id="custAdd" class="pri">Add material</button></div><div id="custMsg" class="note"></div>
+  <h2 style="margin-top:14px">Fit viscosity data from a paper</h2>
+  <p class="note">Paste or upload rows: temperature in °C, shear rate in 1/s, viscosity in Pa·s. The Cross-Arrhenius model is fitted for you.</p>
+  <textarea id="visTxt" rows="6" placeholder="T_C, shear_rate, viscosity"></textarea>
+  <div class="tbar"><button id="visTpl" class="small">Example data</button><label class="small">Upload CSV <input type="file" id="visFile" accept=".csv,.txt"></label><button id="visFit" class="small pri">Fit</button></div><div id="visOut"></div>
+ </details>
+ <div class="panel" id="inputs"></div>
+</div>
+<div class="exp-root">
+ <div class="panel"><h2>Part geometry</h2><div id="geo" class="drawing"></div><div class="note">The drawing follows the inputs on the left as you change them.</div></div>
+ <div class="panel"><h2>Machine, nozzle and runner</h2><div id="mach" class="drawing"></div></div>
+ <div class="panel"><h2>Results</h2><div id="kpis" class="kgrid"></div></div>
+ <div class="panel"><h2>Flow path: nozzle, sprue, runner, gate</h2><div id="path"></div></div>
+ <div class="panel"><h2>Barrel temperature profile</h2><canvas id="pBar"></canvas></div>
+ <div class="panel"><h2>Field maps</h2>
+  <div class="tbar"><select id="fld"></select><button id="v2d" aria-pressed="true">2D</button><button id="v3d" aria-pressed="false">3D height map</button><button id="play">Play</button><input type="range" id="tl" min="0" max="10" value="0" style="flex:1;min-width:140px"><span id="tlv"></span></div>
+  <canvas id="map" width="700" height="300"></canvas><div class="note" id="mapCap"></div><div class="note">Click a cell to select the point for the profiles and histories below.</div></div>
+ <div class="panel"><h2>Boundary layer and profiles across the thickness</h2>
+  <div class="tbar"><label>Selected zone radius <input type="range" id="zr" min="2" max="40" value="10"> <span id="zrv"></span></label></div>
+  <div id="bl"></div><div class="pg"><div><canvas id="pT"></canvas></div><div><canvas id="pU"></canvas></div><div><canvas id="pE"></canvas></div><div><canvas id="pG"></canvas></div></div></div>
+ <div class="panel"><h2>Histories at the clicked cell: cooling, solidification, pressure</h2><div class="pg"><div><canvas id="hT"></canvas></div><div><canvas id="hF"></canvas></div><div><canvas id="hP"></canvas></div></div></div>
+ <div class="panel"><h2>Suggestions</h2><div class="tbar"><button id="sugBtn">Find improvements</button></div><div id="sugOut"></div></div>
+ <div class="panel"><h2>Input report</h2><div class="note" id="repsum"></div><div class="scroll" id="rep"></div></div>
+</div></div>
+<script src="js/refs.js"></script><script src="js/data.js"></script><script src="js/blend.js"></script><script src="js/plot.js"></script><script src="js/store.js"></script><script src="js/export.js"></script><script src="js/fe.js"></script><script src="js/adv.js"></script><script src="js/solver.js"></script>
+<script>ML.solver.init();</script>
+</body></html>

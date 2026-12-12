@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Injection moulding machine cross-section">
+<defs>
+<linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#6b6b6b"/><stop offset=".45" stop-color="#e0b23c"/><stop offset="1" stop-color="#a51c30"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef5"/><stop offset="1" stop-color="#8d9bb0"/></linearGradient>
+<pattern id="fl" width="22" height="60" patternUnits="userSpaceOnUse"><path d="M0 60L18 0" stroke="#2c3a52" stroke-width="5"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="22 0" dur="1.2s" repeatCount="indefinite"/></pattern>
+</defs>
+<rect width="640" height="360" fill="none"/>
+<path d="M70 70h70l-18 60h-34z" fill="#c8d2e2" stroke="#6a6a6a" stroke-width="3"/>
+<g fill="#4a4a4a"><circle cx="96" cy="86" r="4"><animate attributeName="cy" values="76;118" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="112" cy="80" r="4"><animate attributeName="cy" values="76;118" dur="1.6s" begin=".5s" repeatCount="indefinite"/></circle><circle cx="104" cy="92" r="4"><animate attributeName="cy" values="76;118" dur="1.6s" begin="1s" repeatCount="indefinite"/></circle></g>
+<rect x="30" y="130" width="380" height="76" rx="10" fill="url(#bar)" stroke="#6a6a6a" stroke-width="4"/>
+<rect x="46" y="154" width="300" height="28" rx="6" fill="url(#steel)"/><rect x="46" y="150" width="300" height="36" fill="url(#fl)" opacity=".75"/>
+<g fill="#c0653a" stroke="#f3dccd"><rect x="62" y="120" width="70" height="12" rx="3"/><rect x="170" y="120" width="70" height="12" rx="3"/><rect x="278" y="120" width="70" height="12" rx="3"/><rect x="62" y="204" width="70" height="12" rx="3"/><rect x="170" y="204" width="70" height="12" rx="3"/><rect x="278" y="204" width="70" height="12" rx="3"/></g>
+<path d="M410 138l34 24v20l-34 24z" fill="#a51c30" stroke="#6a6a6a" stroke-width="3"/>
+<rect x="470" y="90" width="64" height="170" rx="6" fill="#8091ab" stroke="#6a6a6a" stroke-width="3"/><rect x="540" y="90" width="64" height="170" rx="6" fill="#8091ab" stroke="#6a6a6a" stroke-width="3"/>
+<rect x="444" y="168" width="40" height="8" fill="#a51c30"><animate attributeName="opacity" values=".4;1;.4" dur="1.6s" repeatCount="indefinite"/></rect>
+<rect x="531" y="100" width="12" height="150" fill="#a51c30"><animate attributeName="fill" values="#a51c30;#e0b23c;#6b6b6b;#6b6b6b;#a51c30" dur="6s" repeatCount="indefinite"/></rect>
+<g fill="#4a4a4a" font-family="Times New Roman,serif" font-size="14"><text x="40" y="266">barrel heater zones</text><text x="470" y="282">mould</text><text x="60" y="60">hopper</text></g>
+<path d="M60 300h520" stroke="#6a6a6a" stroke-width="2" stroke-dasharray="4 6"/>
+</svg>

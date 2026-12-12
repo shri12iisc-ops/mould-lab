@@ -1,0 +1,19 @@
+{
+  "org": {
+    "name": "Your Organisation Name",
+    "tagline": "Injection moulding research, simulation and machine learning",
+    "about": "Replace this text from the Admin panel (Organisation tab). Describe your group, your research topics, your laboratory and your collaborations. The text, the profile cards and the job list are stored in data/site.json: export it from the Admin panel and commit it to the repository to publish your changes.",
+    "email": "contact@example.org",
+    "address": "Add your address here",
+    "image": ""
+  },
+  "jobs": [
+    { "id": "j1", "title": "Research Associate: polymer injection moulding simulation", "type": "Full time", "place": "On site", "desc": "Sample position: edit or delete it in the Admin panel. Work on flow, cooling and shrinkage models and experimental validation." },
+    { "id": "j2", "title": "Research Intern: machine learning for process control", "type": "Internship", "place": "Hybrid", "desc": "Sample position: edit or delete it in the Admin panel. Build surrogate models and optimisation tools for moulding data." }
+  ],
+  "team": [
+    { "id": "p1", "name": "Sample Profile One", "role": "Principal Investigator", "qual": ["PhD, Polymer Engineering (sample)", "M.Tech, Materials Science (sample)"], "bio": "Sample profile. Replace the photo, name, qualifications and biography from the Admin panel, or delete this card.", "photo": "", "links": "", "likes": 0, "dislikes": 0 },
+    { "id": "p2", "name": "Sample Profile Two", "role": "Research Scholar", "qual": ["M.Sc, Chemistry (sample)"], "bio": "Sample profile. Edit or delete it from the Admin panel.", "photo": "", "links": "", "likes": 0, "dislikes": 0 },
+    { "id": "p3", "name": "Sample Profile Three", "role": "Content and Outreach", "qual": ["B.Tech (sample)"], "bio": "Sample profile for the person who writes the site content and manages outreach.", "photo": "", "links": "", "likes": 0, "dislikes": 0 }
+  ]
+}

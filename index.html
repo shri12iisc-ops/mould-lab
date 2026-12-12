@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MouldLab: injection moulding simulation, materials and machine learning</title>
+<meta name="claude:search" content="MouldLab is a website with an injection moulding simulator, a polymer, ceramic and metal materials explorer, team profiles with likes, a careers page with CV upload, and an admin panel. It has a plain university-style look in crimson and white, with animated injection-moulding and polymer-chain graphics, several colour themes and Times New Roman text.">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="#home"><img src="images/logo.svg" alt="">Mould<b>Lab</b></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#home" data-r="home">Home</a><a href="#simulator" data-r="simulator">Simulator</a><a href="#materials" data-r="materials">Materials</a><a href="solver.html">Advanced solver</a><a href="#team" data-r="team">Team</a><a href="#careers" data-r="careers">Careers</a><a href="#admin" data-r="admin" id="navAdmin" class="hide">Admin</a>
+  </nav>
+  <div class="head-tools">
+    <label class="sr">Theme <select id="selPalette" aria-label="Colour theme"><option value="crimson">Crimson</option><option value="navy">Navy</option><option value="green">Green</option><option value="slate">Slate</option><option value="midnight">Dark</option></select></label>
+    <label><select id="selAnim" aria-label="Background animation"><option value="off">No animation</option><option value="flow">Melt flow</option><option value="chains">Polymer chains</option><option value="waves">Waves</option></select></label>
+    <button id="fsDown" aria-label="Smaller text">A−</button><button id="fsUp" aria-label="Larger text">A+</button>
+  </div>
+</header>
+
+<main id="views">
+<!-- ============ HOME ============ -->
+<section class="view" id="view-home">
+  <div class="hero"><canvas id="heroCv" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div><p class="eyebrow">Computational polymer processing</p><h1>Injection moulding simulation for polymers, ceramics and metals</h1>
+        <p id="heroLine">MouldLab predicts flow, packing, cooling, shrinkage and defects in injection moulding. It covers thermoplastics, blends, composites, thermosets, rubbers, and ceramic and metal powder feedstocks. Process data can be fitted with machine-learning models.</p>
+        <div class="cta"><a class="btn gold" href="#simulator">Open the simulator</a><a class="btn ghost" href="#materials">Explore the materials database</a><a class="btn ghost" href="#careers">Careers</a></div></div>
+      <img class="hero-img" src="images/hero-machine.svg" alt="Injection moulding machine with heated barrel, reciprocating screw and mould">
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+
+  <div class="wrap reveal"><h2 class="sec-title">The injection moulding cycle</h2><p class="sec-sub">One cycle lasts from a few seconds to a few minutes. The animation shows the five stages of a screw machine. Select a stage to jump to it.</p>
+    <div class="cycle"><div class="steps" id="steps"></div>
+      <div class="procbox"><canvas data-tb="1" id="procCv" aria-label="Animation of the injection moulding cycle" height="350"></canvas><div class="row"><button class="small" id="procPlay">Pause</button><span class="note">Colour shows temperature, from cold (blue) to hot (red).</span></div><p id="procCap" class="caption"></p></div></div></div>
+
+  <div class="wrap reveal"><h2 class="sec-title">Structure of the material during processing</h2><p class="sec-sub">Choose a material class and a stage. The animation shows what happens at the scale of chains, particles and atoms.</p>
+    <div class="chips" id="msKinds"></div><div class="chips" id="msStages"></div>
+    <div class="msbox"><canvas data-tb="1" id="msCv" aria-label="Animation of material structure" height="340"></canvas><div><p id="msText" class="caption"></p><label class="lv" id="msSlideRow"><span>Progress of this stage (drag to pause and scrub)</span><input type="range" id="msSlide" min="0" max="100" value="0"></label></div></div></div>
+
+  <div class="wrap reveal"><h2 class="sec-title">Watch the cavity fill</h2><p class="sec-sub">Choose a polymer, a blend, a composite or a ceramic or metal feedstock, and a part shape. The melt front, the hot core and the cold wall layer come from the mid-plane flow solver, not from a drawing.</p>
+    <div class="livepanel" id="fillPanel"></div></div>
+
+  <div class="wrap reveal"><h2 class="sec-title">Process simulation: explore the parameters</h2><p class="sec-sub">Change a setting and the model recalculates immediately. The results are the same as in the simulator page.</p>
+    <div class="livepanel" id="livePanel"></div></div>
+
+  <div class="wrap reveal"><h2 class="sec-title">Materials from every class</h2><p class="sec-sub">Thermoplastics, medical grades, thermosets, rubbers, fibre and filler composites, and metal and ceramic powder feedstocks.</p>
+    <div class="grid g3" id="matTiles"></div></div>
+
+  <div class="wrap reveal"><h2 class="sec-title">Machine learning for process modelling</h2><p class="sec-sub">Moulding experiments are expensive. Statistical models that learn from the data reduce the number of trials.</p>
+    <div class="grid g3"><div class="tile"><img src="images/neural-net.svg" alt="Neural network diagram"><h3>Surrogate models</h3><p>A Gaussian-process model is trained on your own experiments (melt and mould temperature, pressure and time against shrinkage or strength) and tested on held-out data. It reports its uncertainty, so extrapolation is flagged.</p></div>
+    <div class="tile"><img src="images/polymer-chain.svg" alt="Polymer chains"><h3>Rheology fitting</h3><p>A Cross model with Arrhenius temperature dependence is fitted to measured viscosity and used directly in the flow calculation.</p></div>
+    <div class="tile"><img src="images/dogbone.svg" alt="Dog-bone specimen"><h3>Optimisation and control</h3><p>Parameter sweeps and search procedures find settings with fewer defects and a shorter cycle. Reinforcement learning controllers can be trained on top of such a simulator.</p></div></div></div>
+
+  <div class="wrap reveal"><h2 class="sec-title">The team</h2><div class="grid g3" id="homeTeam"></div><p style="margin-top:18px"><a class="btn light" href="#team">Meet the whole team</a> <a class="btn light" href="#careers">Open positions</a></p></div>
+</section>
+
+<!-- ============ SIMULATOR ============ -->
+<section class="view hide" id="view-simulator">
+  <div class="simbar"><h2>Injection moulding simulator</h2><span class="sub">polymers, blends, composites, thermosets, rubber, ceramic and metal feedstocks</span><span class="grow"></span><span id="topVerdict" class="pill neutral">starting</span><span id="topMs" class="sub"></span><button id="btnSetup" class="small">Save / load setup</button></div>
+  <div class="simgrid"><section class="col" id="left"><div class="tabs" id="leftTabs" role="tablist"></div><div id="leftBody"></div></section><section class="col" id="right"><div class="tabs" id="rightTabs" role="tablist"></div><div id="rightBody"></div></section></div>
+</section>
+
+<!-- ============ MATERIALS ============ -->
+<section class="view hide" id="view-materials"><div class="wrap"><h2 class="sec-title">Materials explorer</h2><p class="sec-sub">Browse the built-in database. Values are family-typical from the cited handbooks, not supplier datasheets. Click a point to see details.</p><div id="explorer"></div></div></section>
+
+<!-- ============ TEAM ============ -->
+<section class="view hide" id="view-team"><div class="wrap"><h2 class="sec-title">About us and our team</h2><div id="teamBody"></div></div></section>
+
+<!-- ============ CAREERS ============ -->
+<section class="view hide" id="view-careers"><div class="wrap"><h2 class="sec-title">Careers</h2><p class="sec-sub">Choose a position and upload your CV. You will receive a random application ID.</p><div id="careersBody"></div></div></section>
+
+<!-- ============ ADMIN ============ -->
+<section class="view hide" id="view-admin"><div class="wrap"><h2 class="sec-title">Admin</h2><div id="adminBody"></div></div></section>
+</main>
+
+<footer class="site-foot"><div class="in"><div><b>MouldLab</b><br>Injection moulding simulation, materials and machine learning.<br><span id="footOrg"></span></div><div>Pages: <a href="#home">Home</a> · <a href="#simulator">Simulator</a> · <a href="#materials">Materials</a> · <a href="#team">Team</a> · <a href="#careers">Careers</a> · <a href="#admin">Staff login</a></div></div></footer>
+<div id="modal" class="modal hide"><div class="card"><div id="modalBody"></div></div></div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/data.js"></script>
+<script src="js/blend.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/importers.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/app-left.js"></script>
+<script src="js/app-steps.js"></script>
+<script src="js/app-right.js"></script>
+<script src="js/app.js"></script>
+<script src="js/store.js"></script>
+<script src="js/export.js"></script>
+<script src="js/explorer.js"></script>
+<script src="js/community.js"></script>
+<script src="js/fe.js"></script><script src="js/adv.js"></script><script src="js/home.js"></script><script src="js/homefill.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
